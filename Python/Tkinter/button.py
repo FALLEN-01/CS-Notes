@@ -1,0 +1,20 @@
+from tkinter import *
+top=Tk()
+def bgchange():
+     top.config(bg="blue")
+     s=str1.get()
+     str2.set(s)
+
+str1=StringVar()
+str2=StringVar()
+top.geometry("500x400")
+top.config(bg="red")
+lbl1=Label(top,text="Enter Your name",bg="red",fg="white")
+lbl1.grid(row=0,column=0)
+t1=Entry(top,textvariable=str1)
+t1.grid(row=0,column=1)
+b1=Button(top,text="Click Here",command=bgchange)
+b1.grid(row=1,column=1)
+t2=Entry(top,textvariable=str2)
+t2.grid(row=2,column=1)
+top.mainloop()

@@ -1,0 +1,5 @@
+I am learning python
+I am reading from a txt file
+Hello i am a 
+Am i am program
+Hello i am a userHI 

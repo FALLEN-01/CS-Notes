@@ -1,0 +1,17 @@
+from tkinter import *
+top=Tk()
+def callback():
+ i = lbox.curselection()
+ v.set(lbox.get(i))
+v=StringVar()
+i=IntVar()
+top.geometry("500x400")
+student_names=("A","B","C","D","E","F","G","H","I","J")
+sname=StringVar(value=student_names)
+lbox=Listbox(top,listvariable=sname,height=10)
+lbox.pack()
+btn=Button(top,text="Click",command=callback)
+btn.pack()
+lbl=Label(top,textvariable=v,text="---")
+lbl.pack()
+top.mainloop() 

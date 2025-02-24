@@ -1,0 +1,617 @@
+// Linear and Binary Search: SCT/10246/23
+
+#include<stdio.h>
+
+int binarySearch(int a[], int n, int target){
+
+    int low=0, high = n-1;
+    int mid;
+    while(low<=high){
+        mid = (low+high)/2;
+        if(a[mid]==target)
+            return mid;
+        else if(a[mid]>target)
+            high = mid-1;
+        else
+            low = mid+1;
+    }
+    return -1;
+}
+
+void input(int a[], int n){
+    for(int i=0;i<n;i++)
+        scanf("%d", &a[i]);
+}
+
+int linearSearch(int a[], int n, int target){
+
+    for(int i=0;i<n;i++){
+        if(a[i]==target)
+            return i;
+    }
+    return -1;
+}
+
+int main(){
+
+    int ch, size, target, res;
+    int arr[50];
+    printf("Menu:\n1.Linear Search\n2.Binary Search\n3.Exit\n");
+    do{
+        printf("\nEnter the choice: ");
+        scanf("%d", &ch);
+        
+        switch(ch){
+            case 1: printf("Enter the size of the array: ");
+                    scanf("%d", &size);
+                    printf("Enter the elements of the unsorted array: ");
+                    input(arr, size);
+                    printf("Enter the element to be searched: ");
+                    scanf("%d", &target);
+                    res = linearSearch(arr, size, target);
+                    if(res!=-1)
+                        printf("Element %d found at position: %d\n", target, res+1);
+                    else
+                        printf("Element not found\n");
+                    break;
+            case 2: printf("Enter the size of the array: ");
+                    scanf("%d", &size);
+                    printf("Enter the elements of the sorted array: ");
+                    input(arr, size);
+                    printf("Enter the element to be searched: ");
+                    scanf("%d", &target);
+                    res = linearSearch(arr, size, target);
+                    if(res!=-1)
+                        printf("Element %d found at position: %d\n", target, res+1);
+                    else
+                        printf("Element not found\n");
+                    break;
+            case 3: printf("Exiting\n");
+                    break;
+            default: printf("Invalid input\n");
+        }
+    }while(ch!=3);
+}
+
+
+adithya-manghat@ubuntu:~/Desktop$ gcc Search.c 
+adithya-manghat@ubuntu:~/Desktop$ ./a.out
+Menu:
+1.Linear Search
+2.Binary Search
+3.Exit
+
+Enter the choice: 1
+Enter the size of the array: 6
+Enter the elements of the unsorted array: 4 3 2 7 5 1
+Enter the element to be searched: 5
+Element 5 found at position: 5
+
+Enter the choice: 2
+Enter the size of the array: 8
+Enter the elements of the sorted array: 12 15 19 24 27 35 39 45
+Enter the element to be searched: 19
+Element 19 found at position: 3
+
+Enter the choice: 3
+Exiting
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+//Sorting Algorithms: SCT/10246/23
+
+#include<stdio.h>
+#include<stdbool.h>
+
+void merge(int[], int, int, int);
+
+void input(int arr[], int n){
+    printf("Enter the elements of the array: ");
+    for(int i=0;i<n;i++)
+        scanf("%d", &arr[i]);
+}
+
+void display(int arr[], int n){
+    for(int i=0;i<n;i++)
+        printf("%d ", arr[i]);
+    printf("\n");
+}
+
+void bubbleSort(int a[], int n){
+    int temp=0;
+    for(int i=0;i<n-1;i++){
+        for(int j=0;j<n-i-1;j++){
+            if(a[j]>a[j+1]){
+                temp = a[j];
+                a[j] = a[j+1];
+                a[j+1] = temp;
+            }
+        }
+    }
+}
+
+void insertionSort(int a[], int n){
+    int temp = 0, j=0;
+    for(int i=1;i<n;i++){
+        j=i-1;
+        temp = a[i];
+        while(j>=0 && a[j]>temp){
+            a[j+1] = a[j];
+            j--;
+        }
+        a[++j] = temp;
+    }
+}
+
+void selectionSort(int a[], int n){
+    int min, pos;
+    for(int i=0;i<n-1;i++){
+        min = a[i];
+        pos = i;
+        for(int j=i+1;j<n;j++){
+            if(a[j]<min){
+                min = a[j];
+                pos = j;
+            }
+        }
+        a[pos] = a[i];
+        a[i] = min;
+    }
+}
+
+void mergeSort(int a[], int low, int high){
+    if(low<high){
+        int mid = (low+high)/2;
+        mergeSort(a, low, mid);
+        mergeSort(a, mid+1, high);
+        merge(a, low, mid, high);
+    }
+}
+
+void merge(int a[], int low, int mid, int high){
+    int temp[50];
+    int i = low, j = mid+1;
+    int k = low;
+
+    while(i<=mid && j<=high){
+        if(a[i] <= a[j])
+            temp[k++] = a[i++];
+        else
+            temp[k++] = a[j++];
+    }
+    while(i<=mid)
+        temp[k++] = a[i++];
+    while(j<=high)
+        temp[k++] = a[j++];
+    
+    for(i=low;i<=high;i++)
+        a[i] = temp[i];
+}
+
+void quickSort(int a[], int low, int high){
+
+    int key = a[low];
+    int i=low, j=high+1;
+    bool flag = true;
+    if(low<high){
+
+        while(flag){
+            i+=1;
+            while(a[i]<key)
+                i++;
+            j-=1;
+            while(a[j]>key)
+                j--;
+            if(i<j){
+                int temp = a[i];
+                a[i] = a[j];
+                a[j] = temp;
+            }
+            else{
+                flag = false;
+                a[low] = a[j];
+                a[j] = key;
+            }
+        }
+        quickSort(a, low, j-1);
+        quickSort(a, j+1, high);
+    }
+}
+
+int main(){
+
+    int ch, size;
+    int arr[50];
+    printf("Enter the size of the array: ");
+    scanf("%d", &size);
+    input(arr, size);
+    printf("The unsorted array is: ");
+    display(arr, size);
+    printf("Menu:\n1.Bubble Sort\n2.Selection Sort\n3.Insertion Sort\n4.Merge Sort\n5.Quick Sort\n6.Exit\n");
+    printf("Enter choice of sorting technique: ");
+    scanf("%d", &ch);
+        switch(ch){
+            case 1: bubbleSort(arr, size);
+                    break;
+            case 2: selectionSort(arr, size);
+                    break;
+            case 3: insertionSort(arr, size);
+                    break;
+            case 4: quickSort(arr, 0, size-1);
+                    break;
+            case 5: mergeSort(arr, 0, size-1);
+                    break;
+            case 6: printf("Exiting\n");
+                    break;
+            default: printf("Invalid input\n");
+        }
+        printf("The sorted array: ");
+        display(arr, size);
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+adithya-manghat@ubuntu:~/Desktop$ gcc Sorts.c
+adithya-manghat@ubuntu:~/Desktop$ ./a.out
+Enter the size of the array: 5
+Enter the elements of the array: 52 2 18 75 9
+The unsorted array is: 52 2 18 75 9 
+Menu:
+1.Bubble Sort
+2.Selection Sort
+3.Insertion Sort
+4.Merge Sort
+5.Quick Sort
+6.Exit
+Enter choice of sorting technique: 1
+The sorted array: 2 9 18 52 75 
+
+adithya-manghat@ubuntu:~/Desktop$ ./a.out
+Enter the size of the array: 7
+Enter the elements of the array: 79 27 91 29 95 58 100
+The unsorted array is: 79 27 91 29 95 58 100 
+Menu:
+1.Bubble Sort
+2.Selection Sort
+3.Insertion Sort
+4.Merge Sort
+5.Quick Sort
+6.Exit
+Enter choice of sorting technique: 2
+The sorted array: 27 29 58 79 91 95 100 
+
+adithya-manghat@ubuntu:~/Desktop$ ./a.out
+Enter the size of the array: 9
+Enter the elements of the array: 89 9 16 22 99 89 39 4 84
+The unsorted array is: 89 9 16 22 99 89 39 4 84 
+Menu:
+1.Bubble Sort
+2.Selection Sort
+3.Insertion Sort
+4.Merge Sort
+5.Quick Sort
+6.Exit
+Enter choice of sorting technique: 3
+The sorted array: 4 9 16 22 39 84 89 89 99 
+
+adithya-manghat@ubuntu:~/Desktop$ ./a.out
+Enter the size of the array: 14
+Enter the elements of the array: 37 24 50 69 65 99 66 89 49 39 28 27 94 79
+The unsorted array is: 37 24 50 69 65 99 66 89 49 39 28 27 94 79 
+Menu:
+1.Bubble Sort
+2.Selection Sort
+3.Insertion Sort
+4.Merge Sort
+5.Quick Sort
+6.Exit
+Enter choice of sorting technique: 4
+The sorted array: 24 27 28 37 39 49 50 65 66 69 79 89 94 99 
+
+
+adithya-manghat@ubuntu:~/Desktop$ ./a.out
+Enter the size of the array: 18
+Enter the elements of the array: 5 52 1 57 62 60 73 57 70 26 74 13 12 81 38 4 52 56
+The unsorted array is: 5 52 1 57 62 60 73 57 70 26 74 13 12 81 38 4 52 56 
+Menu:
+1.Bubble Sort
+2.Selection Sort
+3.Insertion Sort
+4.Merge Sort
+5.Quick Sort
+6.Exit
+Enter choice of sorting technique: 5
+The sorted array: 1 4 5 12 13 26 38 52 52 56 57 57 60 62 70 73 74 81 
+
+
+//Binary Search Tree: SCT/10246/23
+
+#include<stdio.h>
+#include<stdlib.h>
+
+typedef struct Node{
+    int data;
+    struct Node* lchild;
+    struct Node* rchild;
+} Node;
+
+Node* root = NULL;
+
+Node* createNode(int);
+void insertNode(Node**, Node*);
+Node* searchNode(Node*,int);
+
+void preOrderTraversal(Node*);
+void inOrderTraversal(Node*);
+void postOrderTraversal(Node*);
+
+Node* inOrderSuccessor(Node*);
+void deleteNode(Node**, int);
+
+Node* createNode(int val){
+    Node* node = (Node*) malloc(sizeof(Node));
+    node->data = val;
+    node->lchild = NULL;
+    node->rchild = NULL;
+    return node;
+}
+
+void insertNode(Node** currentPtr, Node* node){
+    
+    Node* current = *currentPtr;
+    if(current==NULL){
+        *currentPtr = node;
+        return;
+    }
+
+    if(node->data > current->data)
+        insertNode(&current->rchild, node);
+    else
+        insertNode(&current->lchild, node);
+}
+
+Node* searchNode(Node* current, int key){
+    if(current==NULL){
+        printf("Node not found\n");
+        return NULL;
+    }
+    else if(current->data == key){
+        printf("Node located");
+        return current;
+    }
+    else{
+        
+        if(key>current->data)
+            return searchNode(current->rchild, key);
+        else
+            return searchNode(current->lchild, key);
+    }
+}
+
+void preOrderTraversal(Node* start){
+
+    if(start!=NULL){
+        printf("%d ", start->data);
+        preOrderTraversal(start->lchild);
+        preOrderTraversal(start->rchild);
+    }
+}
+
+void inOrderTraversal(Node* start){
+
+    if(start!=NULL){
+        inOrderTraversal(start->lchild);
+        printf("%d ", start->data);
+        inOrderTraversal(start->rchild);
+    }
+}
+
+void postOrderTraversal(Node* start){
+
+    if(start!=NULL){
+        postOrderTraversal(start->lchild);
+        postOrderTraversal(start->rchild);
+        printf("%d ", start->data);
+    }
+}
+
+Node* inOrderSuccessor(Node* node){
+    Node* current = node->rchild;
+    while(current->lchild!=NULL)
+        current = current->lchild;
+    return current;
+}
+
+void deleteNode(Node** currentPtr, int key){
+
+    if(*currentPtr==NULL){
+        printf("Empty Binary Tree, can't delete elements");
+        return;
+    }
+
+    Node* current = *currentPtr;
+    if(key > current->data)
+        deleteNode(&current->rchild, key);
+    else if(key < current->data)
+        deleteNode(&current->lchild, key);
+    else{
+        if(current->lchild==NULL && current->rchild==NULL){
+            *currentPtr = NULL;
+            free(current);
+        }
+        else if(current->lchild==NULL){
+            *currentPtr = current->rchild;
+            free(current);
+        }
+        else if(current->rchild==NULL){
+            *currentPtr = current->lchild;
+            free(current);
+        }
+        else{
+            Node* node = inOrderSuccessor(current);
+            current->data = node->data;
+            deleteNode(&current->rchild, node->data);
+        }
+    }
+}
+
+int main(){
+
+    int val=0,x =0;
+    char ch;
+    printf("Menu:\n1.Insertion\n2.Deletion\n3.Traversal\n a. Pre-Order Traversal\n b. In-Order Traversal\n c. Post-Order Traversal\n4.Exit\n");
+    do{
+        printf("\nEnter the choice: ");
+        scanf("%d", &val);
+        switch(val){
+            case 1: printf("Enter the element to be inserted: ");
+                    scanf("%d", &x);
+                    insertNode(&root, createNode(x));
+                    break;
+            case 2: printf("Enter the element to be deleted: ");
+                    scanf("%d", &x);
+                    deleteNode(&root, x);
+                    break;
+            case 3: printf("Enter the choice of traversal: ");
+                    scanf(" %c", &ch);
+                    if(ch=='a') preOrderTraversal(root);
+                    else if(ch=='b') inOrderTraversal(root);
+                    else if(ch=='c') postOrderTraversal(root);
+                    else printf("Enter a valid choice of traversal");
+                    printf("\n");
+                    break;
+            case 4: printf("Exiting\n");
+                    break;
+            default: printf("Invalid input\n");
+        }
+    }while(val!=4);
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+adithya-manghat@ubuntu:~/Desktop$ gcc BinarySearchTree.c 
+adithya-manghat@ubuntu:~/Desktop$ ./a.out
+Menu:
+1.Insertion
+2.Deletion
+3.Traversal
+ a. Pre-Order Traversal
+ b. In-Order Traversal
+ c. Post-Order Traversal
+4.Exit
+
+Enter the choice: 1
+Enter the element to be inserted: 5
+
+Enter the choice: 1
+Enter the element to be inserted: 2 
+
+Enter the choice: 1
+Enter the element to be inserted: 8 
+
+Enter the choice: 1
+Enter the element to be inserted: 10
+
+Enter the choice: 1
+Enter the element to be inserted: 28
+
+Enter the choice: 1
+Enter the element to be inserted: 15
+
+Enter the choice: 3
+Enter the choice of traversal: a
+5 2 8 10 28 15 
+
+Enter the choice: 3
+Enter the choice of traversal: b
+2 5 8 10 15 28 
+
+Enter the choice: 3
+Enter the choice of traversal: c
+2 15 28 10 8 5 
+
+Enter the choice: 2
+Enter the element to be deleted: 10
+
+Enter the choice: 3
+Enter the choice of traversal: c
+2 15 28 8 5 
+
+Enter the choice: 2
+Enter the element to be deleted: 5
+
+Enter the choice: 3
+Enter the choice of traversal: b
+2 8 15 28 
+
+Enter the choice: 4
+Exiting

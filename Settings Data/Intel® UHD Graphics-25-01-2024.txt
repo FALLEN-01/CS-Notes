@@ -1,0 +1,96 @@
+
+
+
+Report Date: Thursday, 25 January 2024
+Report Time [hh:mm:ss]: 10:30:12 PM
+Operating System: Microsoft Windows 11 Home Single Language 10.0.22631
+IGCC Version: 1.100.5287.0
+Language: en-IN
+Physical Memory: 7.75 GB 
+Current Resolution: 1920x1080
+
+
+
+Processor: 11th Gen Intel(R) Core(TM) i5-11300H @ 3.10GHz
+Processor Speed: 3110 MHz
+GFX Driver Name: Intel® UHD Graphics
+Shader Version: 5.1
+OpenCL* Version: 0
+* Microsoft DirectX* *
+Runtime Version: 12
+Hardware-Supported Version: 12
+Vendor ID: 8086
+Device ID: 9A49
+Device Revision: 01
+GFX Driver Version: 30.0.101.1994
+Dedicated RAM: 128 MB
+Shared RAM: 4 GB
+Max Supported Displays: 4
+GFX Vulcan: 1.3.212
+GFX GOP: 17.0.1073
+
+
+
+GFX Driver Name: NVIDIA GeForce RTX 3050 Laptop GPU
+Shader Version: NA
+OpenCL* Version: NA
+* Microsoft DirectX* *
+Runtime Version: NA
+Hardware-Supported Version: NA
+Vendor ID: 10DE
+Device ID: 25A2
+Device Revision: A1
+GFX Driver Version: 31.0.15.5123
+Dedicated RAM: 4 GB
+Shared RAM: 4 GB
+Max Supported Displays: NA
+GFX Vulcan: 
+
+
+
+* Devices connected to the Graphics Accelerator *
+
+
+Active Displays: 1
+
+
+
+
+* Digital Display 1 *
+
+Display Name: Built-In Display
+Display Type: Digital
+Serial Number: -
+DDC2 Protocol: Supported
+Gamma: 2.2
+Connector Type: DisplayPort
+
+
+Maximum Image Size
+Horizontal - 13.39 inches
+Vertical - 7.48 inches
+
+
+Supported Modes
+1920 x 1080 (60p Hz)
+1920 x 1080 (144p Hz)
+
+
+Power Management Support
+-
+
+
+Raw EDID:
+00 FF FF FF FF FF FF 00 38 70 58 00 00 00 00 00 
+33 1D 01 04 A5 22 13 78 03 78 A5 98 5C 58 8E 28 
+1B 50 54 00 00 00 01 01 01 01 01 01 01 01 01 01 
+01 01 01 01 01 01 91 8A 80 04 71 38 32 40 30 20 
+35 00 58 C2 10 00 00 1A BD 39 80 04 71 38 32 40 
+30 20 35 00 58 C2 10 00 00 1A 00 00 00 00 00 00 
+00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 02 
+00 0C 42 F9 0B 3C 7D 1C 13 28 7D 00 00 00 00 AC 
+
+
+
+
+* Other names and brands are the property of their respective owners.

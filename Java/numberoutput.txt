@@ -1,0 +1,7 @@
+Integer: 1
+Integer: 20
+Integer: 14
+Integer: 12
+Integer: 48
+Integer: 15
+Sum: 110

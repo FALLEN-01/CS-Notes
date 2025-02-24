@@ -1,0 +1,15 @@
+from tkinter import *
+def click_me():
+     top=Toplevel()
+     top.title("Add Record")
+     lbl=Label(top,text="test successfull").pack()
+     b2=Button(top,text="Close Window",command=top.destroy).pack()
+root=Tk()
+i=IntVar()
+r=StringVar()
+r1=Radiobutton(root,text="Male",value=1,variable=i).pack()
+r2=Radiobutton(root,text="Female",value=2,variable=i).pack()
+button=Button(root,text="check",command=click_me)
+button.pack()
+root.geometry("300x300+120+120")
+root.mainloop() 
