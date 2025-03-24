@@ -6,18 +6,6 @@ int need[100][100];
 int avail[100];
 int n, r;
 
-void input();
-void show();
-void cal();
-
-int main() {
-    printf("********** Banker's Algo ************\n");
-    input();
-    show();
-    cal();
-    return 0;
-}
-
 void input() {
     int i, j;
     printf("Enter the no of Processes: ");
@@ -110,4 +98,12 @@ void cal() {
         printf("\nProcesses are in a deadlock\n");
         printf("System is in an unsafe state\n");
     }
+}
+
+int main() {
+    printf("********** Banker's Algo ************\n");
+    input();
+    show();
+    cal();
+    return 0;
 }
