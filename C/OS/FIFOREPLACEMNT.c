@@ -9,6 +9,7 @@ void printFrames(int frames[], int n) {
  printf("\t"); } 
  printf("\n");  
 } 
+
 bool search(int key, int frames[], int n) { 
  for (int i = 0; i < n; i++) { 
  if (frames[i] == key) 
@@ -16,6 +17,7 @@ bool search(int key, int frames[], int n) {
  } 
  return false; 
 } 
+
 void pageReplacement(int pages[], int n, int frames[], int frameSize) { 
  int pageFaults = 0; 
  int index = 0; 
