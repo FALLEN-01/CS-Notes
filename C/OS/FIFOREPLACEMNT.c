@@ -1,5 +1,6 @@
 #include <stdio.h> 
 #include <stdbool.h> 
+
 void printFrames(int frames[], int n) { 
  for (int i = 0; i < n; i++) { 
  if (frames[i] == -1) 
