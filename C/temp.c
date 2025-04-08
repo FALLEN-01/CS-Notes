@@ -13,5 +13,18 @@ signal(int s){
 }
 
 void producer(){
-    
+    mutex=wait(mutex);
+    full=signal(full);
+    empty=wait(empty);x++;
+    printf("\n Procuder Produces item %d\n",x);
+    mutex=signal(mutex);
 }
+
+void consumer(){
+    mutex=wait(mutex);
+    full=wait(full);
+    empty=signal(empty);
+    printf("\n Consmer consumes item %d\n",x); x--;
+    mutex=signal(mutex);
+}
+
