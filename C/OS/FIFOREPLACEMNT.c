@@ -44,6 +44,11 @@ int main() {
     int maxFrames;
     printf("Enter the number of frames: ");
     scanf("%d", &maxFrames);
+
+    int frames[maxFrames];
+    for (int i = 0; i < maxFrames; i++)
+        frames[i] = -1;
+    
     
     int pages[100];
     int n;
@@ -54,11 +59,7 @@ int main() {
     while (scanf("%d", &page) == 1 && page != -1) {
         pages[i++] = page;
     }
-    
     n = i;
-    int frames[maxFrames];
-    for (int i = 0; i < maxFrames; i++)
-        frames[i] = -1;
     
     printf("FIFO Page Replacement Algorithm\n");
     printf("-------------------------------\n");
