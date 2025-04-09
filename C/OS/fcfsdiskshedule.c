@@ -1,6 +1,6 @@
 #include <math.h>
 #include <stdio.h>
-#include<stdlib.h>
+#include <stdlib.h>
 int main() {
     int queue[100], n, head, seek = 0, diff;
     float avg;
@@ -8,9 +8,10 @@ int main() {
     printf("*** FCFS Disk Scheduling Algorithm ***\n");
     printf("Enter the size of Queue: ");
     scanf("%d", &n);
+    n++;
 
     printf("Enter the Queue: ");
-    for (int i = 0; i < n; i++) {
+    for (int i = 1; i < n; i++) {
         scanf("%d", &queue[i]);
     }
 
@@ -27,9 +28,8 @@ int main() {
     }
 
     printf("\nTotal Seek Time is %d\n", seek);
-    avg = seek / (float)n;
+    avg = (float)seek / (float)(n-1);
     printf("Average Seek Time is %f\n", avg);
 
-    //getchar(); 
     return 0;
 }
