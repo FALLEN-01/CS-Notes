@@ -58,28 +58,27 @@ void show() {
 }
 
 void cal() {
-    int finish[100], need[100][100], flag = 1, k, c1 = 0;
-    int i, j;
+    int finish[100], flag = 1, c1 = 0;
 
-    for (i = 0; i < n; i++) {
+    for (int i = 0; i < n; i++) {
         finish[i] = 0;
     }
 
     printf("\n");
     while (flag) {
         flag = 0;
-        for (i = 0; i < n; i++) {
+        for (int i = 0; i < n; i++) {
             int c = 0;
             if (finish[i] == 0) {
-                for (j = 0; j < r; j++) {
+                for (int j = 0; j < r; j++) {
                     if (need[i][j] <= avail[j]) {
                         c++;
                     } else {
                         break;
                     }}
                 if (c == r) {
-                    for (k = 0; k < r; k++) {
-                        avail[k] += alloc[i][k];
+                    for (int j = 0; j < r; j++) {
+                        avail[j] += alloc[i][j];
                     }
                     printf("P%d", i + 1);
                     finish[i] = 1;
