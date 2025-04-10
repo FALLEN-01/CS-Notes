@@ -28,6 +28,11 @@ void input() {
     for (j = 0; j < r; j++) {
         scanf("%d", &avail[j]);
     }
+
+    for (i = 0; i < n; i++) {
+        for (j = 0; j < r; j++) {
+            need[i][j] = max[i][j] - alloc[i][j];
+        } }
 }
 
 void show() {
@@ -59,11 +64,6 @@ void cal() {
     for (i = 0; i < n; i++) {
         finish[i] = 0;
     }
-
-    for (i = 0; i < n; i++) {
-        for (j = 0; j < r; j++) {
-            need[i][j] = max[i][j] - alloc[i][j];
-        } }
 
     printf("\n");
     while (flag) {

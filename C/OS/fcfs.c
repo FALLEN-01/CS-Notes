@@ -1,11 +1,10 @@
-Program 
-
 #include <stdio.h>
 #include <stdlib.h>
 
+
 typedef struct Proc {
     int id, at, bt, tat, ct, wt;
-} Proc;
+}Proc;
 
 int main() {
     int n, k = 0;
