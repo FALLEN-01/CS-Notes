@@ -2,7 +2,8 @@
 #include <stdio.h>
 int main(){
 
-    int bsize[10], psize[10], bno, pno, flags[10], allocation[10], i, j, temp;
+    int bsize[10], psize[10], bno, pno, flags[10];
+    int allocation[10], i, j, temp;
     for (i = 0; i < 10; i++){
         flags[i] = 0;
         allocation[i] = -1;
@@ -14,6 +15,8 @@ int main(){
     
     for (i = 0; i < bno; i++)
         scanf("%d", &bsize[i]);
+
+    //swap
     for (i = 0; i < bno; i++)
     {
         for (j = i + 1; j < bno; j++)
@@ -32,6 +35,7 @@ int main(){
     printf("\nEnter size of each process: ");
     for (i = 0; i < pno; i++)
         scanf("%d", &psize[i]);
+
     for (i = 0; i < pno; i++)
         for (j = 0; j < bno; j++)
             if (flags[j] == 0 && bsize[j] >= psize[i])
@@ -57,7 +61,8 @@ int main(){
 #include <stdio.h>
 
 int main() {
-    int bsize[10], psize[10], bno, pno, flags[10], allocation[10], i, j;
+    int bsize[10], psize[10], bno, pno, flags[10];
+    int allocation[10], i, j;
     
     for (i = 0; i < 10; i++) {
         flags[i] = 0;
@@ -74,6 +79,7 @@ int main() {
     printf("Enter size of each process: ");
     for (i = 0; i < pno; i++)
         scanf("%d", &psize[i]);
+
     for (i = 0; i < pno; i++) {
         for (j = 0; j < bno; j++) {
             if (flags[j] == 0 && bsize[j] >= psize[i]) {
@@ -99,7 +105,8 @@ int main() {
 #include <stdio.h>
 
 int main() {
-    int bsize[10], psize[10], bno, pno, flags[10], allocation[10], i, j, temp;
+    int bsize[10], psize[10], bno, pno, flags[10];
+    int allocation[10], i, j, temp;
 
     for (i = 0; i < 10; i++) {
         flags[i] = 0;
