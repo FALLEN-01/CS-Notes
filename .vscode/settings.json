@@ -5,5 +5,9 @@
     ],
     "java.project.referencedLibraries": [
         "c:\\Users\\jeffi\\Downloads\\mysql-connector-j-9.1.0\\mysql-connector-j-9.1.0\\mysql-connector-j-9.1.0.jar"
-    ]
+    ],
+    "files.associations": {
+        "*.py": "python",
+        "ROUNDROBIN.C": "cpp"
+    }
 }
