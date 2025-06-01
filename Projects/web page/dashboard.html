@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Explore Research</title>
+  <link rel="stylesheet" href="dash.css">
+</head>
+<body>
+
+<header>
+  <h1>Research Explorer</h1>
+  <div class="search-bar">
+    <input type="text" placeholder="Search articles, authors, topics..." />
+  </div>
+</header>
+
+<div class="container">
+  <aside class="sidebar">
+    <h2>Filters</h2>
+    <div class="filter-group">
+      <strong>Year</strong>
+      <label><input type="checkbox"> 2025</label>
+      <label><input type="checkbox"> 2024</label>
+      <label><input type="checkbox"> 2023</label>
+    </div>
+    <div class="filter-group">
+      <strong>Topic</strong>
+      <label><input type="checkbox"> AI</label>
+      <label><input type="checkbox"> Networking</label>
+      <label><input type="checkbox"> Robotics</label>
+    </div>
+  </aside>
+
+  <main>
+    <div class="card" onclick="window.location.href='workspace.html'">
+      <h3>Paper Title One</h3>
+      <p>Author A, Author B — A study on efficient LLM training...</p>
+    </div>
+
+    <div class="card" onclick="window.location.href='workspace.html'">
+      <h3>Paper Title Two</h3>
+      <p>Author C — Advances in neuromorphic computing...</p>
+    </div>
+
+    <div class="card" onclick="window.location.href='workspace.html'">
+      <h3>Paper Title Three</h3>
+      <p>Author D, Author E — Machine learning in healthcare applications...</p>
+    </div>
+  </main>
+</div>
+
+<footer>
+  &copy; 2025 Research Explorer | All rights reserved
+</footer>
+
+</body>
+</html>

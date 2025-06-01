@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Research Workspace</title>
+    <link rel="stylesheet" href="work`.css">
+</head>
+<body>
+    <header class="workspace-header">
+        <div class="header-left">
+            <button onclick="window.location.href='dashboard.html'" class="back-btn">← Back</button>
+            <h1>Research Workspace</h1>
+        </div>
+        <div class="header-right">
+            <button class="save-btn">Save</button>
+            <button class="export-btn">Export PDF</button>
+        </div>
+    </header>
+
+    <div class="workspace-container">
+        <!-- Sidebar with paper info -->
+        <aside class="paper-sidebar">
+            <div class="paper-info">
+                <h2>Paper Details</h2>
+                <h3>Efficient LLM Training Techniques</h3>
+                <p><strong>Authors:</strong> Dr. Smith, Dr. Johnson</p>
+                <p><strong>Journal:</strong> AI Research Quarterly</p>
+                <p><strong>Year:</strong> 2025</p>
+                <p><strong>Status:</strong> Under Review</p>
+            </div>
+            
+            <div class="review-tools">
+                <h3>Review Tools</h3>
+                <button class="tool-btn highlight-btn">Highlight</button>
+                <button class="tool-btn comment-btn">Add Comment</button>
+                <button class="tool-btn note-btn">Add Note</button>
+            </div>
+
+            <div class="review-status">
+                <h3>Review Status</h3>
+                <select class="status-select">
+                    <option>In Progress</option>
+                    <option>Needs Revision</option>
+                    <option>Approved</option>
+                    <option>Rejected</option>
+                </select>
+            </div>
+        </aside>
+
+        <!-- Main editor area -->
+        <main class="editor-main">
+            <div class="editor-toolbar">
+                <div class="format-tools">
+                    <button class="format-btn" onclick="formatText('bold')"><strong>B</strong></button>
+                    <button class="format-btn" onclick="formatText('italic')"><em>I</em></button>
+                    <button class="format-btn" onclick="formatText('underline')"><u>U</u></button>
+                    <button class="format-btn" onclick="insertList()">• List</button>
+                </div>
+                <div class="editor-tabs">
+                    <button class="tab-btn active" onclick="switchTab('editor')">Editor</button>
+                    <button class="tab-btn" onclick="switchTab('preview')">Preview</button>
+                </div>
+            </div>
+
+            <div class="editor-content" id="editor-tab">
+                <textarea class="text-editor" id="textEditor" placeholder="Start writing your research notes, comments, or review...">
+# Research Notes
+
+## Summary
+This paper presents novel approaches to efficient Large Language Model training.
+
+## Key Findings
+- Reduced training time by 40%
+- Improved model accuracy
+- Novel optimization techniques
+
+## Review Comments
+- [Line 23] Consider adding more details about the dataset
+- [Section 3.2] The methodology could be clearer
+- [Figure 2] Add error bars to the graph
+
+## Recommendations
+1. Revise the introduction for clarity
+2. Expand the related work section
+3. Include more experimental results
+                </textarea>
+            </div>
+
+            <div class="preview-content" id="preview-tab" style="display: none;">
+                <div class="preview-area" id="previewArea"></div>
+            </div>
+        </main>
+
+        <!-- Comments sidebar -->
+        <aside class="comments-sidebar">
+            <h3>Comments & Notes</h3>
+            <div class="comments-list">
+                <div class="comment-item">
+                    <div class="comment-header">
+                        <strong>Dr. Wilson</strong>
+                        <span class="comment-time">2 hours ago</span>
+                    </div>
+                    <p>The methodology section needs more detail about the training process.</p>
+                </div>
+                
+                <div class="comment-item">
+                    <div class="comment-header">
+                        <strong>You</strong>
+                        <span class="comment-time">1 hour ago</span>
+                    </div>
+                    <p>Added notes about potential improvements in Section 3.</p>
+                </div>
+            </div>
+            
+            <div class="add-comment">
+                <textarea placeholder="Add a comment..." rows="3"></textarea>
+                <button class="add-comment-btn">Add Comment</button>
+            </div>
+        </aside>
+    </div>
+
+    <script src="workspace.js"></script>
+</body>
+</html>
