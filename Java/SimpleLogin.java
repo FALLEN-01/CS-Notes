@@ -7,10 +7,9 @@ public class SimpleLogin extends JFrame implements ActionListener {
     private JTextField userField;
     private JPasswordField passField;
 
-    // Database credentials (update if needed)
     private static final String DB_URL = "jdbc:mysql://localhost:3306/userdb";
-    private static final String DB_USER = "root";       // Your MySQL username
-    private static final String DB_PASS = "12345";   // Your MySQL password
+    private static final String DB_USER = "root";       
+    private static final String DB_PASS = "12345";   
 
     public SimpleLogin() {
         setTitle("Login Page");
@@ -26,7 +25,7 @@ public class SimpleLogin extends JFrame implements ActionListener {
         gbc.insets = new Insets(10, 10, 10, 10);
         gbc.fill = GridBagConstraints.HORIZONTAL;
 
-        // Username
+       
         gbc.gridx = 0; gbc.gridy = 0;
         panel.add(new JLabel("Username:"), gbc);
 
@@ -34,7 +33,7 @@ public class SimpleLogin extends JFrame implements ActionListener {
         gbc.gridx = 1; gbc.gridy = 0;
         panel.add(userField, gbc);
 
-        // Password
+      
         gbc.gridx = 0; gbc.gridy = 1;
         panel.add(new JLabel("Password:"), gbc);
 
@@ -42,7 +41,7 @@ public class SimpleLogin extends JFrame implements ActionListener {
         gbc.gridx = 1; gbc.gridy = 1;
         panel.add(passField, gbc);
 
-        // Login button
+       
         JButton loginButton = new JButton("Login");
         loginButton.setPreferredSize(new Dimension(100, 30));
         loginButton.setBackground(new Color(70, 130, 180));
@@ -74,12 +73,12 @@ public class SimpleLogin extends JFrame implements ActionListener {
         }
     }
 
-    // Function to check login credentials from database
+   
   private boolean checkLogin(String username, String password) {
     boolean isValid = false;
 
     try {
-        // Load MySQL JDBC Driver
+        
         Class.forName("com.mysql.cj.jdbc.Driver");
 
 
@@ -98,7 +97,7 @@ public class SimpleLogin extends JFrame implements ActionListener {
         pst.close();
         conn.close();
 
-    } catch (Exception ex) {   // changed SQLException → Exception to also catch ClassNotFoundException
+    } catch (Exception ex) {   
         ex.printStackTrace();
     }
     return isValid;
