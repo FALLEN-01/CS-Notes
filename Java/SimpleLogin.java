@@ -1,107 +1,94 @@
 import javax.swing.*;
-import java.awt.*;
 import java.awt.event.*;
 import java.sql.*;
 
 public class SimpleLogin extends JFrame implements ActionListener {
-    private JTextField userField;
-    private JPasswordField passField;
 
+    private JTextField usernameField;
+    private JPasswordField passwordField;
+    private JButton loginButton;
+
+    // Database credentials
     private static final String DB_URL = "jdbc:mysql://localhost:3306/userdb";
-    private static final String DB_USER = "root";       
-    private static final String DB_PASS = "12345";   
+    private static final String DB_USER = "root";
+    private static final String DB_PASS = "12345";
 
     public SimpleLogin() {
         setTitle("Login Page");
-        setSize(400, 250);
+        setSize(350, 200);
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
-        setLocationRelativeTo(null);
+        setLayout(null); // Absolute positioning
+        setLocationRelativeTo(null); // Center the window
 
-        JPanel panel = new JPanel(new GridBagLayout());
-        panel.setBorder(BorderFactory.createEmptyBorder(20, 20, 20, 20));
-        panel.setBackground(new Color(245, 245, 245));
+        // Username label and field
+        JLabel userLabel = new JLabel("Username:");
+        userLabel.setBounds(30, 30, 80, 25);
+        add(userLabel);
 
-        GridBagConstraints gbc = new GridBagConstraints();
-        gbc.insets = new Insets(10, 10, 10, 10);
-        gbc.fill = GridBagConstraints.HORIZONTAL;
+        usernameField = new JTextField();
+        usernameField.setBounds(120, 30, 160, 25);
+        add(usernameField);
 
-       
-        gbc.gridx = 0; gbc.gridy = 0;
-        panel.add(new JLabel("Username:"), gbc);
+        // Password label and field
+        JLabel passLabel = new JLabel("Password:");
+        passLabel.setBounds(30, 70, 80, 25);
+        add(passLabel);
 
-        userField = new JTextField(15);
-        gbc.gridx = 1; gbc.gridy = 0;
-        panel.add(userField, gbc);
+        passwordField = new JPasswordField();
+        passwordField.setBounds(120, 70, 160, 25);
+        add(passwordField);
 
-      
-        gbc.gridx = 0; gbc.gridy = 1;
-        panel.add(new JLabel("Password:"), gbc);
-
-        passField = new JPasswordField(15);
-        gbc.gridx = 1; gbc.gridy = 1;
-        panel.add(passField, gbc);
-
-       
-        JButton loginButton = new JButton("Login");
-        loginButton.setPreferredSize(new Dimension(100, 30));
-        loginButton.setBackground(new Color(70, 130, 180));
-        loginButton.setForeground(Color.WHITE);
-        loginButton.setFocusPainted(false);
-
-        gbc.gridx = 1; gbc.gridy = 2;
-        panel.add(loginButton, gbc);
-
-        add(panel);
+        // Login button
+        loginButton = new JButton("Login");
+        loginButton.setBounds(120, 110, 100, 30);
         loginButton.addActionListener(this);
+        add(loginButton);
 
-        setVisible(true);
+        setVisible(true); // Show the window
     }
 
     @Override
     public void actionPerformed(ActionEvent e) {
-        String username = userField.getText().trim();
-        String password = new String(passField.getPassword()).trim();
+        String username = usernameField.getText();
+        String password = new String(passwordField.getPassword());
 
         if (checkLogin(username, password)) {
-            JOptionPane.showMessageDialog(this,
-                    "✅ Login successful! Welcome " + username,
-                    "Success", JOptionPane.INFORMATION_MESSAGE);
+            JOptionPane.showMessageDialog(this, "Login successful! Welcome " + username);
         } else {
-            JOptionPane.showMessageDialog(this,
-                    "❌ User not found or invalid credentials",
-                    "Error", JOptionPane.ERROR_MESSAGE);
+            JOptionPane.showMessageDialog(this, "Invalid username or password.");
         }
     }
 
-   
-  private boolean checkLogin(String username, String password) {
-    boolean isValid = false;
+    private boolean checkLogin(String username, String password) {
+        boolean isValid = false;
 
-    try {
-        
-        Class.forName("com.mysql.cj.jdbc.Driver");
+        try {
+            // Load MySQL driver
+            Class.forName("com.mysql.cj.jdbc.Driver");
 
+            // Connect to database
+            Connection conn = DriverManager.getConnection(DB_URL, DB_USER, DB_PASS);
 
-        Connection conn = DriverManager.getConnection(DB_URL, DB_USER, DB_PASS);
-        String sql = "SELECT * FROM users WHERE username = ? AND password = ?";
-        PreparedStatement pst = conn.prepareStatement(sql);
-        pst.setString(1, username);
-        pst.setString(2, password);
+            String sql = "SELECT * FROM users WHERE username=? AND password=?";
+            PreparedStatement stmt = conn.prepareStatement(sql);
+            stmt.setString(1, username);
+            stmt.setString(2, password);
 
-        ResultSet rs = pst.executeQuery();
-        if (rs.next()) {
-            isValid = true;
+            ResultSet rs = stmt.executeQuery();
+            if (rs.next()) {
+                isValid = true;
+            }
+
+            rs.close();
+            stmt.close();
+            conn.close();
+
+        } catch (Exception ex) {
+            ex.printStackTrace();
         }
 
-        rs.close();
-        pst.close();
-        conn.close();
-
-    } catch (Exception ex) {   
-        ex.printStackTrace();
+        return isValid;
     }
-    return isValid;
-}
 
     public static void main(String[] args) {
         SwingUtilities.invokeLater(SimpleLogin::new);
