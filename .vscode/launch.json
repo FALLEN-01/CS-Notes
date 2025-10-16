@@ -2,13 +2,6 @@
     "version": "0.2.0",
     "configurations": [
         {
-            "type": "java",
-            "name": "SimpleLogin",
-            "request": "launch",
-            "mainClass": "SimpleLogin",
-            "projectName": "CS_fd40d94e"
-        },
-        {
             "name": "C",
             "type": "cppdbg",
             "request": "launch",
