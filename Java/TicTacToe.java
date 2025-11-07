@@ -91,7 +91,6 @@ public class TicTacToe{
         }
 
         private int getClickedPanelIndex(Point clickPoint) {
-            // TODO Auto-generated method stub
             int index=0;
 
             int x=(int) clickPoint.getX();
