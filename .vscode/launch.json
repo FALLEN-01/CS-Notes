@@ -45,6 +45,7 @@
             "cwd": "${fileDirname}",
             "environment": [],
             "externalConsole": false,
+            
         }
     ]
 }
