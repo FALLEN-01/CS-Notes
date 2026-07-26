@@ -9,5 +9,9 @@
     "files.associations": {
         "*.py": "python",
         "ROUNDROBIN.C": "cpp"
+    },
+    "chat.tools.terminal.autoApprove": {
+        "rustc": true,
+        "C:\\Users\\jeffi\\OneDrive\\Desktop\\CS\\Rust\\mian.exe": true
     }
 }

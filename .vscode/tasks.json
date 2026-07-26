@@ -8,7 +8,7 @@
       "args": ["-g", "${file}", "-o", "${fileDirname}/${fileBasenameNoExtension}"],
       "group": {
         "kind": "build",
-        "isDefault": true
+        "isDefault": false
       },
       "presentation": {
         "reveal": "always",
@@ -27,6 +27,51 @@
       },
       "group": "none",
       "problemMatcher": []
+    }
+    ,
+    {
+      "label": "rust: build",
+      "type": "shell",
+      "command": "cargo",
+      "args": ["build"],
+      "options": {
+        "cwd": "${fileDirname}"
+      },
+      "presentation": {
+        "reveal": "always",
+        "panel": "shared"
+      },
+      "group": "build",
+      "problemMatcher": []
+    }
+    ,
+    {
+      "label": "rust: run",
+      "type": "shell",
+      "command": "cargo",
+      "args": ["run"],
+      "options": {
+        "cwd": "${fileDirname}"
+      },
+      "presentation": {
+        "reveal": "always",
+        "panel": "shared"
+      },
+      "group": "none",
+      "problemMatcher": []
+    }
+    ,
+    {
+      "label": "rust: build and run",
+      "dependsOn": ["rust: build", "rust: run"],
+      "dependsOrder": "sequence",
+      "type": "shell",
+      "command": "echo",
+      "args": ["done"],
+      "presentation": {
+        "reveal": "always",
+        "panel": "shared"
+      }
     }
   ]
 }
