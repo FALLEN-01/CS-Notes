@@ -17,14 +17,14 @@ int binarySearch(int arr[], int low, int high, int key) {
 }
 
 void insertionSort(int arr[], int n) {
-    for (int i = 1; i <= n; i++) {
-        int key = arr[i+1];
+    for (int i = 1; i < n; i++) {
+        int key = arr[i];
 
-        int pos = binarySearch(arr, 0, i - 1, key);
+        int pos = binarySearch(arr, 0, i, key);
 
         int j = i - 1;
 
-        while (j > pos) {
+        while (j >= pos) {
             arr[j + 1] = arr[j];
             j--;
         }

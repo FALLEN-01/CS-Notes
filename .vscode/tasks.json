@@ -2,19 +2,59 @@
   "version": "2.0.0",
   "tasks": [
     {
-      "label": "build",
+      "label": "compile C/C++",
       "type": "shell",
-      "command": "gcc",
-      "args": ["-g", "${file}", "-o", "${fileDirname}/${fileBasenameNoExtension}"],
+      "command": "call C:\\PROGRA~1\\MICROS~3\\18\\COMMUN~1\\Common7\\Tools\\VsDevCmd.bat -arch=x64 -host_arch=x64 && cl",
+      "args": [
+        "/nologo",
+        "/Zi",
+        "/std:c17",
+        "/Fe:${fileDirname}\\${fileBasenameNoExtension}.exe",
+        "/Fd:${fileDirname}\\${fileBasenameNoExtension}.pdb",
+        "${file}"
+      ],
+      "options": {
+        "shell": {
+          "executable": "C:\\Windows\\System32\\cmd.exe",
+          "args": [
+            "/d",
+            "/c"
+          ]
+        }
+      },
       "group": {
         "kind": "build",
         "isDefault": false
       },
       "presentation": {
         "reveal": "always",
-        "panel": "shared"
+        "close": true,
+        "panel": "dedicated"
       },
-      "problemMatcher": []
+      "problemMatcher": "$msCompile"
+    },
+    {
+      "label": "build",
+      "type": "shell",
+      "command": "call C:\\PROGRA~1\\MICROS~3\\18\\COMMUN~1\\Common7\\Tools\\VsDevCmd.bat -arch=x64 -host_arch=x64 && cl /nologo /std:c17 /Fe:${fileDirname}\\${fileBasenameNoExtension}.exe ${file} && ${fileDirname}\\${fileBasenameNoExtension}.exe && pause",
+      "options": {
+        "shell": {
+          "executable": "C:\\Windows\\System32\\cmd.exe",
+          "args": [
+            "/d",
+            "/c"
+          ]
+        }
+      },
+      "presentation": {
+        "reveal": "always",
+        "panel": "dedicated"
+      },
+      "group": {
+        "kind": "build",
+        "isDefault": true
+      },
+      "problemMatcher": "$msCompile"
     },
     {
       "label": "r-run",
